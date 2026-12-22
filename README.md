@@ -13,6 +13,9 @@ carcasa para imprimir, con tu nombre en la tapa.
 3. Enchufá el llavero con un cable USB de datos, apretá RST y tocá **Grabar en el llavero**.
 4. Descargá el STL (todas las piezas juntas o en partes separadas) e imprimilo.
 
+La tapa lleva un **QR que abre esta página**. Para que se lea tiene que ir en otro color, oscuro:
+descargá las partes separadas y cargá `tapa.stl` y `tapa_qr.stl` juntas, como un solo objeto.
+
 > [!WARNING]
 > **Modo descarga.** Si después de grabar la pantalla queda negra, el ESP32 quedó en
 > modo descarga (el modo para programarlo): apretá **RST** una vez y arranca.
@@ -28,7 +31,7 @@ carcasa para imprimir, con tu nombre en la tapa.
 | Pantalla OLED 0.96" SSD1306 | 128×64, I2C, bicolor (franja amarilla y zona celeste) |
 | Cargador TP4056 con protección | Micro-USB |
 | Batería LiPo de 1 celda (3,7 V) | Que entre en 44 × 11 × 6 mm |
-| Carcasa impresa en PLA | Unos 25 g; las piezas salen de esta página |
+| Carcasa impresa en PLA | Unos 28 g; las piezas salen de esta página |
 
 ## Conexiones
 
@@ -58,13 +61,12 @@ De adelante hacia atrás, en este orden:
 ![ESP32](armado/05_esp.png)
 ![Cargador](armado/06_cargador.png)
 ![Chasis](armado/07_chasis.png)
-![Botones](armado/08_botones.png)
-![Tapa](armado/09_tapa.png)
-![Por fuera](armado/10_afuera.png)
-![Listo](armado/11_listo.png)
-![Listo, de atrás](armado/11_listo_atras.png)
+![Tapa](armado/08_tapa.png)
+![Por fuera](armado/09_afuera.png)
+![Listo](armado/10_listo.png)
+![Listo, de atrás](armado/10_listo_atras.png)
 
-**Apagar:** mantené BOOT 1,5 s. **Prender:** apretá BOOT o RST.
+**Apagar:** sacá la tapa y mantené BOOT 1,5 s. **Prender:** apretá BOOT o RST.
 
 ## Qué hay acá
 

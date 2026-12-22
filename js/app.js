@@ -187,7 +187,7 @@ const pasos = [
           btnGrabar, barra, estadoGrabar),
         el('div', { className: 'accion' },
           el('h3', { textContent: 'Imprimir la carcasa' }),
-          el('p', { className: 'ayuda', textContent: 'Todas las piezas juntas en un solo archivo, o cada una en su archivo. Tu nombre va grabado en la tapa.' }),
+          el('p', { className: 'ayuda', textContent: 'Todas las piezas juntas en un solo archivo, o cada una en su archivo. Tu nombre va grabado en la tapa, con el QR de esta página. Para que el QR se lea, bajá las partes separadas y cargá tapa.stl y tapa_qr.stl juntas, con el QR en un color oscuro.' }),
           el('div', { className: 'botones' }, btnCama, btnPartes),
           estadoStl),
         el('div', { className: 'accion' },

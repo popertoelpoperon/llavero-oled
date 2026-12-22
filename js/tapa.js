@@ -8,7 +8,7 @@ import { leerSTL, escribirSTL } from './stl.js';
 const PIXEL = 1.2;
 const PROFUNDIDAD = 0.6;
 const PUENTE = 1.2;
-const CENTRO = [121, 7.8];   // dónde queda el centro del nombre en los STL de la tapa
+const CENTRO = [121.4, 8.2];   // dónde queda el centro del nombre en los STL de la tapa
 
 export function aManifold({ Manifold, Mesh }, { pos, tri }) {
   const mesh = new Mesh({ numProp: 3, vertProperties: pos, triVerts: tri });
@@ -57,6 +57,8 @@ export async function generarTapa(wasm, fuente, nombre, tapaBaseBuf) {
   const letras = plano.extrude(PROFUNDIDAD).translate([CENTRO[0], CENTRO[1], 0]);
   const datos = tapaBaseBuf.buffer ? tapaBaseBuf.buffer.slice(tapaBaseBuf.byteOffset, tapaBaseBuf.byteOffset + tapaBaseBuf.byteLength) : tapaBaseBuf;
   const base = aManifold(wasm, leerSTL(datos));
-  const tapa = base.subtract(letras);
+  // el corte pasa 0,01 mm de la cara: justo al ras puede quedar una cáscara de espesor cero que lo tapa
+  const corte = plano.extrude(PROFUNDIDAD + 0.01).translate([CENTRO[0], CENTRO[1], -0.01]);
+  const tapa = base.subtract(corte);
   return { tapa: escribirSTL(tapa.getMesh()), nombre: escribirSTL(letras.getMesh()) };
 }
